@@ -1,0 +1,35 @@
+{
+    "name": "jarir-ahmed/bd-mnp",
+    "description": "Mobile Number Portability (MNP) lookup for Bangladesh. Detect ported numbers, resolve current and original operators from MNP routing codes, and import MNP CSV data.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["bangladesh", "mnp", "mobile", "number", "portability", "operator", "lookup"],
+    "authors": [
+        {
+            "name": "Jarir Ahmed",
+            "email": "jarircse16@gmail.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.2"
+    },
+    "suggest": {
+        "ext-pdo": "Required for database-backed MNP lookups."
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "JarirAhmed\\BdMnp\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "JarirAhmed\\BdMnp\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    }
+}
