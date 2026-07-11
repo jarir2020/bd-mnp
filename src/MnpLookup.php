@@ -102,8 +102,8 @@ class MnpLookup
                     'recipientRC'    => (int) ($row[$headerMap['recipientrc']] ?? 0),
                     'donerRC'        => (int) ($row[$headerMap['donerrc']] ?? 0),
                     'nrhRC'          => isset($headerMap['nrhrc']) ? (int) ($row[$headerMap['nrhrc']] ?? 0) : 0,
-                    'numberType'     => $headerMap['numbertype'] ?? '',
-                    'portedAction'   => $headerMap['portedaction'] ?? '',
+                    'numberType'     => isset($headerMap['numbertype']) ? (string) ($row[$headerMap['numbertype']] ?? '') : '',
+                    'portedAction'   => isset($headerMap['portedaction']) ? (string) ($row[$headerMap['portedaction']] ?? '') : '',
                 ];
             } else {
                 // Assume positional: number, portedDate, recipientRC, donerRC, nrhRC, numberType, portedAction
@@ -227,7 +227,7 @@ class MnpLookup
         $matchedLen   = 0;
 
         foreach ($this->entries as $prefix => $entry) {
-            if (str_starts_with($digits, $prefix) && strlen($prefix) > $matchedLen) {
+            if (self::startsWith($digits, $prefix) && strlen($prefix) > $matchedLen) {
                 $matchedEntry = $entry;
                 $matchedLen   = strlen($prefix);
             }
@@ -310,5 +310,10 @@ class MnpLookup
         $operators = self::getDefaultOperators();
 
         return $operators[$rc] ?? null;
+    }
+
+    private static function startsWith(string $haystack, string $needle): bool
+    {
+        return substr($haystack, 0, strlen($needle)) === $needle;
     }
 }
